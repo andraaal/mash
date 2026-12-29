@@ -8,9 +8,9 @@ use crate::args::Args;
 use crate::cmd::{Cmd, StreamTarget};
 use crate::completion::ShellHelper;
 use crate::parser::{Expr, Parser};
+use rustyline::Editor;
 use rustyline::error::ReadlineError;
 use rustyline::history::DefaultHistory;
-use rustyline::Editor;
 use std::collections::HashMap;
 use std::fs::{File, OpenOptions};
 use std::io::{self, BufRead, BufReader, Error, ErrorKind, Write};
@@ -77,19 +77,18 @@ fn save_aliases(path: &str, aliases: &HashMap<String, String>) -> Result<(), Err
 }
 
 fn main() {
+    #[cfg(not(feature = "codecrafters"))]
     println!(
-        "$$\\      $$\\  $$$$$$\\   $$$$$$\\  $$\\   $$\\
-$$$\\    $$$ |$$  __$$\\ $$  __$$\\ $$ |  $$ |
-$$$$\\  $$$$ |$$ /  $$ |$$ /  \\__|$$ |  $$ |
-$$\\$$\\$$ $$ |$$$$$$$$ |\\$$$$$$\\  $$$$$$$$ |
-$$ \\$$$  $$ |$$  __$$ | \\____$$\\ $$  __$$ |
-$$ |\\$  /$$ |$$ |  $$ |$$\\   $$ |$$ |  $$ |
-$$ | \\_/ $$ |$$ |  $$ |\\$$$$$$  |$$ |  $$ |
-\\__|     \\__|\\__|  \\__| \\______/ \\__|  \\__|
-
-
-"
+        r"$$\      $$\  $$$$$$\   $$$$$$\  $$\   $$\
+        $$$\    $$$ |$$  __$$\ $$  __$$\ $$ |  $$ |
+        $$$$\  $$$$ |$$ /  $$ |$$ /  \__|$$ |  $$ |
+        $$\$$\$$ $$ |$$$$$$$$ |\$$$$$$\  $$$$$$$$ |
+        $$ \$$$  $$ |$$  __$$ | \____$$\ $$  __$$ |
+        $$ |\$  /$$ |$$ |  $$ |$$\   $$ |$$ |  $$ |
+        $$ | \_/ $$ |$$ |  $$ |\$$$$$$  |$$ |  $$ |
+        \__|     \__|\__|  \__| \______/ \__|  \__|"
     );
+
     if let Err(e) = io::stdout().flush() {
         eprintln!("failed to flush stdout: {}", e);
     }
@@ -131,7 +130,7 @@ $$ | \\_/ $$ |$$ |  $$ |\\$$$$$$  |$$ |  $$ |
                             match execute(expr, &mut state) {
                                 Ok(mut cmd) => {
                                     if let Err(e) = cmd.wait(&mut state) {
-                                        eprintln!("{}", e);
+                                        eprintln!("{}: {}", e, e.kind());
                                     }
                                 }
                                 Err(e) => {

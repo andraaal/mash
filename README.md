@@ -14,31 +14,29 @@ Note: This README is mostly AI-generated, but has been reviewed by a human.
 
 - Run external commands with arbitrary arguments
 - Builtins:
-  - `exit`
-  - `echo`
-  - `type`
-  - `pwd`
-  - `cd`
-  - `history`
-  - `alias`
-  - `unalias`
+    - `exit`
+    - `echo`
+    - `type`
+    - `pwd`
+    - `cd`
+    - `history`
+    - `alias`
+    - `unalias`
 - Pipes with `|`
 - Redirection:
-  - `>` / `1>` overwrite stdout
-  - `>>` / `1>>` append stdout
-  - `2>` overwrite stderr
-  - `2>>` append stderr
+    - `>` / `1>` overwrite stdout
+    - `>>` / `1>>` append stdout
+    - `2>` overwrite stderr
+    - `2>>` append stderr
 - Interactive and persistent history in `.mash_history`
 - Alias persistence in `.mash_aliases`
 - Command and file completion from `rustyline`
 
-## Rust Version
-
-`mash` has been developed and tested with Rust 1.93. Other versions may work (probably do), but are not officially supported.
-
 ## Build and Run
 
-Just use cargo to run it, nothing fancy.
+First [install Rust](https://rustup.rs/).
+Then get the newest stable toolchain for your system with `rustup install stable`.
+Then just use cargo to run it (`cargo run`).
 
 ```bash
 cargo build
@@ -46,6 +44,7 @@ cargo run
 ```
 
 ## Quick Usage
+
 A few examples of what this shell is capable of:
 
 External commands:
@@ -74,20 +73,20 @@ echo hello > out.txt
 ## Builtins
 
 - `exit`
-  - Exits `mash`.
+    - Exits `mash`.
 - `echo [args...]`
-  - Prints arguments joined by spaces.
+    - Prints arguments joined by spaces.
 - `type <name>`
-  - Shows whether `<name>` is an alias, a builtin, an executable on `PATH`, or not found.
+    - Shows whether `<name>` is an alias, a builtin, an executable on `PATH`, or not found.
 - `pwd`
-  - Prints the current working directory.
+    - Prints the current working directory.
 - `cd <path>`
-  - Changes the current directory.
-  - On Unix targets, `~` is expanded to `$HOME`.
+    - Changes the current directory.
+    - On Unix targets, `~` is expanded to `$HOME`.
 - `history [count]`
-  - Shows command history, optionally limiting to the last `count` entries.
+    - Shows command history, optionally limiting to the last `count` entries.
 - `alias <name> <replacement>`
-  - Creates or updates an alias.
-  - Note: this is space-delimited syntax (`alias ll ls`), not `alias ll='ls'`.
+    - Creates or updates an alias.
+    - Note: this is space-delimited syntax (`alias ll ls`), not `alias ll='ls'`.
 - `unalias <name>`
-  - Removes an alias.
+    - Removes an alias.

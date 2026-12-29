@@ -19,18 +19,20 @@ pub(crate) enum Token {
     OverwriteErrToFile,
     AppendOutToFile,
     AppendErrToFile,
+    InFromFile,
     Pipe,
 }
 
 impl Token {
     pub(crate) fn as_text(&self) -> String {
         match self {
-            Symbol(s) => s.clone(),
-            OverwriteOutToFile => ">".to_string(),
+            Token::Symbol(s) => s.clone(),
+            Token::OverwriteOutToFile => ">".to_string(),
             Token::Pipe => "|".to_string(),
             Token::OverwriteErrToFile => "2>".to_string(),
             Token::AppendOutToFile => ">>".to_string(),
             Token::AppendErrToFile => "2>>".to_string(),
+            Token::InFromFile => "<".to_string(),
         }
     }
 }
